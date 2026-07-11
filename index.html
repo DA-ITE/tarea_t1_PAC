@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico del perfil del estudiante adulto</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --red:#FF0E49;
+      --red-dark:#D9003E;
+      --dark:#241F21;
+      --dark-2:#30282B;
+      --soft:#FFF0F5;
+      --border:#F4C7D6;
+      --gray:#615A5D;
+      --light:#F5F3F4;
+      --white:#FFFFFF;
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      padding:24px;
+      background:#F7F5F6;
+      font-family:"Inter",Arial,sans-serif;
+      color:var(--dark);
+    }
+
+    .app{
+      width:100%;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .screen{display:none;}
+    .screen.active{display:block;}
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:36px;
+      border-radius:14px;
+      color:white;
+      background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 58%,#701838 130%);
+    }
+
+    .hero:after{
+      content:"";
+      position:absolute;
+      width:260px;
+      height:260px;
+      top:-100px;
+      right:-70px;
+      border:2px solid rgba(255,255,255,.12);
+      border-radius:50%;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:820px;
+    }
+
+    .badge{
+      display:inline-block;
+      margin-bottom:12px;
+      padding:7px 11px;
+      border-radius:20px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.22);
+      color:#FFD7E4;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    h1,h2,h3{
+      font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+    }
+
+    .hero h1{
+      margin:0;
+      font-size:clamp(38px,6vw,58px);
+      line-height:1;
+      text-transform:uppercase;
+      font-weight:900;
+    }
+
+    .hero h1 span{color:var(--red);}
+
+    .hero p{
+      margin:16px 0 0;
+      color:#F3EAED;
+      line-height:1.7;
+      font-size:15.5px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+      margin-top:22px;
+    }
+
+    .card{
+      background:white;
+      border:1px solid #E8E2E4;
+      border-radius:12px;
+      padding:22px;
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      color:var(--red);
+      font-size:24px;
+      font-weight:900;
+    }
+
+    .card p,
+    .card li{
+      font-size:14.5px;
+      line-height:1.65;
+      color:#4E484A;
+    }
+
+    .card ul{
+      margin:8px 0 0;
+      padding-left:20px;
+    }
+
+    .wide{grid-column:1/-1;}
+
+    .case-box{
+      border-left:7px solid var(--red);
+      background:var(--soft);
+    }
+
+    .case-box strong{color:var(--dark);}
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .btn{
+      border:none;
+      border-radius:7px;
+      padding:13px 20px;
+      font-size:14px;
+      font-weight:800;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--red);
+      color:white;
+    }
+
+    .btn-primary:hover{background:var(--red-dark);}
+
+    .btn-secondary{
+      background:white;
+      color:var(--dark);
+      border:1px solid var(--dark);
+    }
+
+    .btn-secondary:hover{
+      background:var(--dark);
+      color:white;
+    }
+
+    .form-shell{
+      background:white;
+      border-radius:14px;
+      border:1px solid #E8E2E4;
+      overflow:hidden;
+    }
+
+    .form-header{
+      padding:24px 28px;
+      color:white;
+      background:var(--dark);
+    }
+
+    .form-header h2{
+      margin:0;
+      font-size:34px;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+
+    .form-header p{
+      margin:8px 0 0;
+      color:#E7DDE0;
+      font-size:14.5px;
+    }
+
+    .form-body{padding:28px;}
+
+    .field{margin-bottom:20px;}
+
+    .field label{
+      display:block;
+      margin-bottom:7px;
+      font-weight:800;
+      color:var(--dark);
+      font-size:14px;
+    }
+
+    .field small{
+      display:block;
+      margin-bottom:8px;
+      color:#70686B;
+      font-size:12.5px;
+      line-height:1.5;
+    }
+
+    input,textarea{
+      width:100%;
+      border:1px solid #D9D2D4;
+      border-radius:8px;
+      padding:12px 13px;
+      font:inherit;
+      font-size:14px;
+      color:var(--dark);
+      background:white;
+    }
+
+    textarea{
+      min-height:120px;
+      resize:vertical;
+    }
+
+    input:focus,textarea:focus{
+      outline:3px solid rgba(255,14,73,.14);
+      border-color:var(--red);
+    }
+
+    .status{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:8px;
+      background:var(--soft);
+      color:#5A303D;
+      font-size:13.5px;
+      display:none;
+    }
+
+    .status.show{display:block;}
+
+    .footer-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:24px;
+    }
+
+    @media(max-width:760px){
+      body{padding:12px;}
+      .grid{grid-template-columns:1fr;}
+      .wide{grid-column:auto;}
+      .hero{padding:28px 22px;}
+      .form-body{padding:22px;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <section id="introScreen" class="screen active">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="badge">Actividad práctica autónoma</div>
+        <h1>Diagnóstico del <span>estudiante adulto</span></h1>
+        <p>
+          Analiza el caso de Diego, estudiante de Contabilidad en SISE, y plantea un diagnóstico breve desde los principios de la andragogía.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>¿Qué aprenderás con esta actividad?</h2>
+        <p>
+          Identificarás características, fortalezas, necesidades y barreras de un estudiante adulto, relacionándolas con los principios de Malcolm Knowles.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>¿Qué debes hacer?</h2>
+        <p>
+          Lee el caso, analiza la situación de Diego y responde las preguntas propuestas en la página de trabajo.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>¿Qué debes entregar?</h2>
+        <p>
+          Un diagnóstico breve con evidencias del caso, principios andragógicos y estrategias docentes aplicables.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Recomendaciones para desarrollar tu análisis</h2>
+        <ul>
+          <li>Usa evidencias concretas del caso.</li>
+          <li>Relaciona cada idea con la andragogía.</li>
+          <li>Propón estrategias viables y específicas.</li>
+          <li>Revisa tu redacción antes de descargar.</li>
+        </ul>
+      </div>
+
+      <div class="card wide case-box">
+        <h2>Caso: Diego, estudiante de Contabilidad en SISE</h2>
+        <p>
+          Diego tiene <strong>26 años</strong>, cursa el tercer ciclo de Contabilidad y trabaja como asistente contable.
+          En ocasiones su horario laboral coincide con sus clases, lo que dificulta su participación sincrónica.
+          Sin embargo, se mantiene motivado porque aplica en el trabajo lo aprendido en clase, valora los casos reales
+          y reconoce que necesita organizar mejor su tiempo para continuar avanzando.
+        </p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="showScreen('workScreen')">
+        Resolver el caso →
+      </button>
+    </div>
+  </section>
+
+  <section id="workScreen" class="screen">
+    <div class="form-shell">
+      <div class="form-header">
+        <h2>Desarrollo del caso</h2>
+        <p>Completa cada campo con un análisis breve, claro y sustentado.</p>
+      </div>
+
+      <div class="form-body">
+        <div class="field">
+          <label for="studentName">Nombre del participante</label>
+          <input id="studentName" type="text" placeholder="Escribe tu nombre completo">
+        </div>
+
+        <div class="field">
+          <label for="characteristics">1. Características del estudiante adulto</label>
+          <small>Identifica edad, experiencia, motivación, contexto laboral y forma de aprender.</small>
+          <textarea id="characteristics" placeholder="Escribe tu análisis..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="andragogy">2. Principios andragógicos presentes</label>
+          <small>Relaciona el caso con necesidad de saber, autoconcepto, experiencia, preparación, orientación y motivación.</small>
+          <textarea id="andragogy" placeholder="Escribe tu análisis..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="strengths">3. Fortalezas y necesidades</label>
+          <small>Describe sus principales fortalezas y aquello que necesita mejorar.</small>
+          <textarea id="strengths" placeholder="Escribe tu análisis..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="barriers">4. Barreras identificadas</label>
+          <small>Señala los factores que podrían afectar su participación o continuidad.</small>
+          <textarea id="barriers" placeholder="Escribe tu análisis..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="strategies">5. Estrategias docentes propuestas</label>
+          <small>Propón acciones concretas para favorecer su aprendizaje y permanencia.</small>
+          <textarea id="strategies" placeholder="Escribe tus propuestas..."></textarea>
+        </div>
+
+        <div id="statusMessage" class="status"></div>
+
+        <div class="footer-actions">
+          <button class="btn btn-secondary" onclick="showScreen('introScreen')">
+            ← Volver
+          </button>
+
+          <button class="btn btn-primary" onclick="downloadPDF()">
+            Descargar trabajo en PDF
+          </button>
+
+          <a
+            class="btn btn-secondary"
+            href="https://aulad.educad.pe/courses/536/discussion_topics/755?module_item_id=5713"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ir al foro →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="reportTemplate" style="display:none;">
+  <div style="font-family:Arial,sans-serif;color:#241F21;background:#FFFFFF;width:794px;padding:0;">
+    <div style="background:linear-gradient(135deg,#241F21 0%,#30282B 65%,#6E1735 130%);color:white;padding:38px 42px;">
+      <div style="font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#FFD7E4;margin-bottom:12px;">Instituto SISE · Actividad práctica</div>
+      <div style="font-size:36px;font-weight:900;line-height:1.05;text-transform:uppercase;max-width:620px;">Informe de diagnóstico del estudiante adulto</div>
+      <div style="width:74px;height:6px;background:#FF0E49;margin-top:18px;border-radius:6px;"></div>
+    </div>
+
+    <div style="padding:30px 42px 36px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;">
+        <div style="background:#FFF0F5;border-left:6px solid #FF0E49;border-radius:8px;padding:14px 16px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#FF0E49;">Participante</div>
+          <div id="reportName" style="font-size:16px;font-weight:700;margin-top:4px;">—</div>
+        </div>
+
+        <div style="background:#F5F3F4;border-radius:8px;padding:14px 16px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#615A5D;">Fecha</div>
+          <div id="reportDate" style="font-size:16px;font-weight:700;margin-top:4px;">—</div>
+        </div>
+      </div>
+
+      <div style="background:#F5F3F4;border-radius:10px;padding:18px 20px;margin-bottom:24px;">
+        <div style="font-size:18px;font-weight:800;margin-bottom:8px;">Síntesis del caso</div>
+        <div style="font-size:13.5px;line-height:1.65;color:#4E484A;">
+          Diego tiene 26 años, cursa el tercer ciclo de Contabilidad en SISE y trabaja como asistente contable. Su jornada laboral coincide ocasionalmente con sus clases, aunque se mantiene motivado porque aplica lo aprendido en situaciones reales de trabajo.
+        </div>
+      </div>
+
+      <div id="reportSections"></div>
+
+      <div style="margin-top:28px;padding-top:16px;border-top:1px solid #E5DEE1;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:11px;color:#7A7275;">Informe generado desde la actividad interactiva SISE</div>
+        <div style="font-size:12px;font-weight:800;color:#FF0E49;">SISE»</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+  function showScreen(screenId){
+    document.querySelectorAll(".screen").forEach(screen=>{
+      screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  async function downloadPDF(){
+    const status = document.getElementById("statusMessage");
+    status.classList.add("show");
+    status.textContent = "Generando informe en PDF...";
+
+    try{
+      const fields = [
+        {
+          number:"01",
+          title:"Características del estudiante adulto",
+          value:document.getElementById("characteristics").value.trim()
+        },
+        {
+          number:"02",
+          title:"Principios andragógicos presentes",
+          value:document.getElementById("andragogy").value.trim()
+        },
+        {
+          number:"03",
+          title:"Fortalezas y necesidades",
+          value:document.getElementById("strengths").value.trim()
+        },
+        {
+          number:"04",
+          title:"Barreras identificadas",
+          value:document.getElementById("barriers").value.trim()
+        },
+        {
+          number:"05",
+          title:"Estrategias docentes propuestas",
+          value:document.getElementById("strategies").value.trim()
+        }
+      ];
+
+      const participant = document.getElementById("studentName").value.trim() || "Participante";
+      const dateText = new Date().toLocaleDateString("es-PE",{
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+      });
+
+      document.getElementById("reportName").textContent = participant;
+      document.getElementById("reportDate").textContent = dateText;
+
+      const sections = document.getElementById("reportSections");
+
+      sections.innerHTML = fields.map(item => `
+        <div style="margin-bottom:18px;page-break-inside:avoid;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:9px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#FF0E49;color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">${item.number}</div>
+            <div style="font-size:19px;font-weight:800;color:#241F21;">${item.title}</div>
+          </div>
+
+          <div style="border:1px solid #E7E0E3;border-left:5px solid #241F21;border-radius:8px;padding:15px 17px;font-size:13.5px;line-height:1.7;color:#4D4648;white-space:pre-wrap;">
+            ${escapeHTML(item.value || "Sin respuesta registrada.")}
+          </div>
+        </div>
+      `).join("");
+
+      const report = document.getElementById("reportTemplate");
+      report.style.display = "block";
+
+      const canvas = await html2canvas(report.firstElementChild,{
+        scale:2,
+        useCORS:true,
+        backgroundColor:"#FFFFFF",
+        windowWidth:794
+      });
+
+      report.style.display = "none";
+
+      const {jsPDF} = window.jspdf;
+      const pdf = new jsPDF("p","mm","a4");
+
+      const pageWidth = 210;
+      const pageHeight = 297;
+      const margin = 8;
+      const usableWidth = pageWidth - (margin * 2);
+      const imgHeight = (canvas.height * usableWidth) / canvas.width;
+
+      let heightLeft = imgHeight;
+      let position = margin;
+
+      const imgData = canvas.toDataURL("image/png");
+
+      pdf.addImage(imgData,"PNG",margin,position,usableWidth,imgHeight);
+      heightLeft -= (pageHeight - margin * 2);
+
+      while(heightLeft > 0){
+        pdf.addPage();
+        position = margin - (imgHeight - heightLeft);
+        pdf.addImage(imgData,"PNG",margin,position,usableWidth,imgHeight);
+        heightLeft -= (pageHeight - margin * 2);
+      }
+
+      const safeName = participant.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]/g,"_");
+      pdf.save("Informe_Diagnostico_Estudiante_Adulto_" + safeName + ".pdf");
+
+      status.textContent = "Informe descargado correctamente.";
+    }catch(error){
+      console.error(error);
+      document.getElementById("reportTemplate").style.display = "none";
+      status.textContent = "No fue posible generar el informe. Verifica tu conexión e inténtalo nuevamente.";
+    }
+  }
+
+  function escapeHTML(text){
+    return text
+      .replace(/&/g,"&amp;")
+      .replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;")
+      .replace(/'/g,"&#039;");
+  }
+</script>
+
+</body>
+</html>
